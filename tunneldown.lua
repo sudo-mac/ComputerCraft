@@ -1,0 +1,27 @@
+local function tunneldown()
+	levelsMined = 0
+	success, data = turtle.inspectDown()
+
+	term.clear()
+	term.setCursorPos(1, 1)
+	print("Mining down a 2x1 tunnel pattern.")
+
+	repeat
+		turtle.digDown()
+		turtle.down()
+		turtle.dig()
+		levelsMined = levelsMined + 1
+		success, data = turtle.inspectDown()
+	until success and data.name == "minecraft:bedrock"
+
+	print()
+	print("Bedrock Reached! Returning to surface.")
+	print()
+	print(levelsMined .. " levels mined.")
+
+	for i = 1, levelsMined do
+		turtle.up()
+	end
+end
+
+tunneldown()
